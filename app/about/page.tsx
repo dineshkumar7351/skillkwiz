@@ -1,5 +1,4 @@
 import Image from "next/image";
-import { Play } from "lucide-react";
 
 export default function AboutPage() {
   return (
@@ -209,10 +208,12 @@ export default function AboutPage() {
         <div className="max-w-7xl mx-auto px-6">
           <div className="relative">
             <video
-              className="w-full h-auto rounded-lg"
+              className="aspect-video w-full rounded-lg bg-black"
               controls
-              preload="none"
-              poster="/images/aboutpage/about_video.png"
+              playsInline
+              preload="metadata"
+              poster="/images/aboutpage/about_video_thumbnail.jpg"
+              aria-label="SkillKwiz introduction video"
             >
               <source
                 src="/images/aboutpage/about_video.mp4"
