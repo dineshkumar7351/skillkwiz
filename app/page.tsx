@@ -90,8 +90,8 @@ export default function HomePage() {
               aria-roledescription="slide"
               className={`absolute inset-0 transition-all duration-700 ease-out motion-reduce:transition-none ${slideOffset}`}
             >
-              <div className="mx-auto grid h-full max-w-7xl grid-cols-1 items-center gap-4 px-6 pb-20 pt-8 md:grid-cols-[0.85fr_1.15fr] md:gap-10 md:px-10 md:pb-16 md:pt-8">
-                <div className="z-10 text-center md:text-left">
+              <div className="mx-auto grid h-full max-w-7xl grid-cols-1 items-center gap-6 px-6 pb-24 pt-8 md:grid-cols-[0.85fr_1.15fr] md:gap-12 md:px-10 md:pb-20 md:pt-8">
+                <div className="z-10 flex flex-col items-center text-center md:items-start md:text-left">
                   {isActive ? (
                     <h1 className="text-4xl font-bold leading-tight text-[#00418d] sm:text-5xl lg:text-6xl">
                       {slide.title}
@@ -104,7 +104,7 @@ export default function HomePage() {
                       {slide.title}
                     </p>
                   )}
-                  <p className="mx-auto mt-4 max-w-md text-base text-gray-600 md:mx-0 md:text-lg">
+                  <p className="mt-4 max-w-md text-base text-gray-600 md:text-lg">
                     {slide.subtitle}
                   </p>
                   <Link
@@ -116,7 +116,7 @@ export default function HomePage() {
                   </Link>
                 </div>
                 <div
-                  className={`relative mx-auto h-[290px] w-full max-w-2xl transition-transform duration-700 ease-out motion-reduce:transition-none sm:h-[320px] md:h-[420px] ${
+                  className={`relative mx-auto flex h-[280px] w-full max-w-2xl items-center justify-center transition-transform duration-700 ease-out motion-reduce:transition-none sm:h-[310px] md:h-[390px] md:justify-self-center ${
                     isActive ? "scale-100" : "scale-95"
                   }`}
                 >
