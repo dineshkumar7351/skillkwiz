@@ -127,8 +127,8 @@ export default function AboutPage() {
                 assessing skill levels in people and quantifying them...
               </p>
               <p className="text-sm text-[#272727] mb-3">
-                "SkillKwiz has a single purpose and that is to create
-                stakeholder value..."
+                &quot;SkillKwiz has a single purpose and that is to create
+                stakeholder value...&quot;
               </p>
               <p className="text-sm text-[#272727]">
                 -Venugopal B A<br />

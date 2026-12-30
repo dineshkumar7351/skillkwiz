@@ -137,7 +137,7 @@ export default function ScheduleAssessment() {
             <label className="block mb-2">Select Zip Code</label>
             <div className="relative">
               <select className="w-full bg-[#333333] rounded px-4 py-3 text-white appearance-none focus:outline-none">
-                <option>Enter your area's Zip code</option>
+                <option>Enter your area&apos;s Zip code</option>
                 <option>110001</option>
                 <option>110002</option>
               </select>

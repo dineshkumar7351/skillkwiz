@@ -76,10 +76,7 @@ export default function TestimonialsSection() {
     ]);
   };
 
-  // Initialize visible testimonials
   useEffect(() => {
-    updateVisibleTestimonials(activeIndex);
-
     // Auto-rotate testimonials
     intervalRef.current = setInterval(() => {
       setActiveIndex((prev) => (prev + 1) % testimonials.length);
@@ -219,7 +216,7 @@ export default function TestimonialsSection() {
                     index === 1 ? "text-sm" : "text-xs"
                   } ${index !== 1 ? "line-clamp-4" : ""}`}
                 >
-                  "{testimonial.quote}"
+                  &quot;{testimonial.quote}&quot;
                 </p>
               </div>
             ))}

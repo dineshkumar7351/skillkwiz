@@ -1,5 +1,5 @@
 "use client";
-import { useState, useEffect } from "react";
+import { useState, useEffect, useCallback } from "react";
 import { ChevronLeft, ChevronRight } from "lucide-react";
 import Image from "next/image";
 
@@ -10,60 +10,58 @@ interface CarouselSlide {
   backgroundImage: string;
 }
 
+const slides: CarouselSlide[] = [
+  {
+    letters: ["S", "K", "I", "L", "L"],
+    title: "Skill Assessment",
+    description: "Evaluate your knowledge with our comprehensive skill tests",
+    backgroundImage: "/images/homepage/Carousel/Drivers License.jpg",
+  },
+  {
+    letters: ["Q", "U", "I", "Z"],
+    title: "Quiz Excellence",
+    description: "Interactive quizzes designed by industry experts",
+    backgroundImage: "/images/homepage/Carousel/Pick - Laptop.jpg",
+  },
+  {
+    letters: ["L", "E", "A", "R", "N"],
+    title: "Learning Journey",
+    description: "Continuous improvement through personalized feedback",
+    backgroundImage: "/images/homepage/Carousel/Secure Center.jpg",
+  },
+  {
+    letters: ["H", "I", "R", "E"],
+    title: "Hiring Simplified",
+    description: "Connect verified skills with the right opportunities",
+    backgroundImage: "/images/homepage/Carousel/Skill Library.jpg",
+  },
+];
+
 export default function LetterCarousel() {
   const [currentSlide, setCurrentSlide] = useState(0);
   const [isAnimating, setIsAnimating] = useState(false);
 
-  const slides: CarouselSlide[] = [
-    {
-      letters: ["S", "K", "I", "L", "L"],
-      title: "Skill Assessment",
-      description: "Evaluate your knowledge with our comprehensive skill tests",
-      backgroundImage: "/images/homepage/Carousel/Drivers License.jpg",
-    },
-    {
-      letters: ["Q", "U", "I", "Z"],
-      title: "Quiz Excellence",
-      description: "Interactive quizzes designed by industry experts",
-      backgroundImage: "/images/homepage/Carousel/Pick - Laptop.jpg",
-    },
-    {
-      letters: ["L", "E", "A", "R", "N"],
-      title: "Learning Journey",
-      description: "Continuous improvement through personalized feedback",
-      backgroundImage: "/images/homepage/Carousel/Secure Center.jpg",
-    },
-    {
-      letters: ["H", "I", "R", "E"],
-      title: "Hiring Simplified",
-      description: "Connect verified skills with the right opportunities",
-      backgroundImage: "/images/homepage/Carousel/Skill Library.jpg",
-    },
-  ];
-
-  const nextSlide = () => {
+  const nextSlide = useCallback(() => {
     if (!isAnimating) {
       setIsAnimating(true);
       setCurrentSlide((prev) => (prev === slides.length - 1 ? 0 : prev + 1));
       setTimeout(() => setIsAnimating(false), 500);
     }
-  };
+  }, [isAnimating]);
 
-  const prevSlide = () => {
+  const prevSlide = useCallback(() => {
     if (!isAnimating) {
       setIsAnimating(true);
       setCurrentSlide((prev) => (prev === 0 ? slides.length - 1 : prev - 1));
       setTimeout(() => setIsAnimating(false), 500);
     }
-  };
+  }, [isAnimating]);
 
   useEffect(() => {
-    const interval = setInterval(() => {
-      nextSlide();
-    }, 5000);
+    const interval = window.setInterval(nextSlide, 5000);
 
-    return () => clearInterval(interval);
-  }, [currentSlide, isAnimating]);
+    return () => window.clearInterval(interval);
+  }, [nextSlide]);
 
   return (
     <div className="max-w-7xl mx-auto px-6">
