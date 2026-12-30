@@ -88,7 +88,7 @@ export default function ServicesPage() {
           {!isLoggedIn ? (
             // Login Form
             <div className="bg-gradient-to-r from-[#3a4a7b]/90 to-[#9ba3b9]/90 rounded-lg p-8 backdrop-blur-sm max-w-md mx-auto">
-              <LoginForm onLogin={handleLogin} />
+              <LoginForm onLogin={handleLogin} onSignUp={handleLogin} />
             </div>
           ) : (
             // Logged in content
