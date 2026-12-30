@@ -1,152 +1,152 @@
 "use client";
+
 import Image from "next/image";
 import Link from "next/link";
-import { useEffect, useRef, useState } from "react";
+import { ChevronLeft, ChevronRight } from "lucide-react";
+import { useEffect, useState } from "react";
 import AuthenticateSkillsSection from "@/components/authenticate-skills-section";
 import WhyChooseSection from "@/components/why-choose-section";
 import LoginSection from "@/components/login-section";
 import TestimonialsSection from "@/components/testimonials-section";
-import LetterCarousel from "@/components/letter-carousel";
+
+const slides = [
+  {
+    title: "Skill Assessment",
+    image: "/images/homepage/Carousel/Drivers License.jpg",
+    alt: "Driving licence used for identity verification",
+  },
+  {
+    title: "Quiz Excellence",
+    image: "/images/homepage/Carousel/Pick - Laptop.jpg",
+    alt: "Candidate completing an online assessment on a laptop",
+  },
+  {
+    title: "Learning Journey",
+    image: "/images/homepage/Carousel/Secure Center.jpg",
+    alt: "Rows of headphones representing a secure assessment center",
+  },
+  {
+    title: "Hiring Simplified",
+    image: "/images/homepage/Carousel/Skill Library.jpg",
+    alt: "Books representing a library of skills and assessments",
+  },
+];
 
 export default function HomePage() {
-  const [scrollStage, setScrollStage] = useState(0);
-  const [isCallCenterVisible, setIsCallCenterVisible] = useState(false);
-  const globeRef = useRef<HTMLDivElement>(null);
-  const callCenterRef = useRef<HTMLDivElement>(null);
-  const heroRef = useRef<HTMLElement>(null);
+  const [activeSlide, setActiveSlide] = useState(0);
+  const [isPaused, setIsPaused] = useState(false);
 
   useEffect(() => {
-    const handleScroll = () => {
-      const scrollY = window.scrollY;
-      if (scrollY < 100) {
-        setScrollStage(0);
-      } else if (scrollY < 400) {
-        setScrollStage(1);
-      } else {
-        setScrollStage(2);
-      }
-    };
-
-    const observerOptions: IntersectionObserverInit = {
-      threshold: 0.2,
-      rootMargin: "-100px",
-    };
-
-    const handleIntersection = (entries: IntersectionObserverEntry[]) => {
-      entries.forEach((entry: IntersectionObserverEntry) => {
-        if (entry.target === callCenterRef.current) {
-          setIsCallCenterVisible(entry.isIntersecting);
-        }
-      });
-    };
-
-    const observer = new IntersectionObserver(
-      handleIntersection,
-      observerOptions
-    );
-
-    if (callCenterRef.current) {
-      observer.observe(callCenterRef.current);
+    if (
+      isPaused ||
+      window.matchMedia("(prefers-reduced-motion: reduce)").matches
+    ) {
+      return;
     }
 
-    window.addEventListener("scroll", handleScroll);
-    return () => {
-      observer.disconnect();
-      window.removeEventListener("scroll", handleScroll);
-    };
-  }, []);
+    const interval = window.setInterval(() => {
+      setActiveSlide((current) => (current + 1) % slides.length);
+    }, 5000);
+
+    return () => window.clearInterval(interval);
+  }, [isPaused]);
+
+  const showPreviousSlide = () => {
+    setActiveSlide((current) => (current - 1 + slides.length) % slides.length);
+  };
+
+  const showNextSlide = () => {
+    setActiveSlide((current) => (current + 1) % slides.length);
+  };
 
   return (
     <div className="min-h-screen bg-white">
-      {/* Main container with relative positioning */}
-      <div className="relative">
-        {/* Video Section at the top */}
-        <section
-          ref={heroRef}
-          className="relative w-full h-[80vh] text-white overflow-hidden"
-          style={{ zIndex: 1 }}
-        >
-          {/* Background Video */}
-          <video
-            className="absolute top-0 left-0 w-full h-full object-cover"
-            autoPlay
-            muted
-            loop
-            playsInline
+      <section
+        aria-label="SkillKwiz highlights"
+        aria-roledescription="carousel"
+        className="relative h-[620px] overflow-hidden bg-[#f7faff] md:h-[560px]"
+        onMouseEnter={() => setIsPaused(true)}
+        onMouseLeave={() => setIsPaused(false)}
+        onFocusCapture={() => setIsPaused(true)}
+        onBlurCapture={() => setIsPaused(false)}
+      >
+        {slides.map((slide, index) => (
+          <article
+            key={slide.title}
+            aria-hidden={index !== activeSlide}
+            aria-label={`${index + 1} of ${slides.length}: ${slide.title}`}
+            aria-roledescription="slide"
+            className={`absolute inset-0 transition-opacity duration-700 ease-in-out ${
+              index === activeSlide
+                ? "opacity-100"
+                : "pointer-events-none opacity-0"
+            }`}
           >
-            <source src="/images/homepage/banner_video.mp4" type="video/mp4" />
-            Your browser does not support the video tag.
-          </video>
-
-          <div className="max-w-7xl mx-auto px-6 py-8 relative z-10 h-full">
-            <div className="grid grid-cols-1 lg:grid-cols-2 gap-8 items-center h-full">
-              <div>
-                <h1 className="text-4xl md:text-5xl font-bold mb-6">
-                  Assessments in Secure Centers
-                </h1>
-                {/* <p className="text-lg mb-8">
-                  Interactive, fun, and personalized learning designed to boost
-                  your knowledge effortlessly.
-                </p> */}
-                <Link
-                  href="/services"
-                  className="inline-flex items-center justify-center bg-[#f73e5d] text-white px-8 py-3 rounded-full font-medium hover:bg-opacity-90 transition-all"
-                >
-                  Get Started
-                </Link>
-              </div>
-
-              {/* Globe Image positioned to the right of the text */}
-              <div ref={globeRef} className="flex justify-center items-center">
+            <div className="mx-auto grid h-full max-w-7xl grid-cols-1 items-center gap-2 px-6 pb-20 pt-8 md:grid-cols-[0.8fr_1.2fr] md:gap-10 md:px-10 md:pb-16 md:pt-8">
+              {index === activeSlide && (
+                <div className="z-10 text-center md:text-left">
+                  <h1 className="text-4xl font-bold leading-tight text-[#00418d] sm:text-5xl lg:text-6xl">
+                    {slide.title}
+                  </h1>
+                  <Link
+                    href="/services"
+                    className="mt-6 inline-flex items-center justify-center rounded-full bg-[#f73e5d] px-7 py-3 font-semibold text-white transition-colors hover:bg-[#d92f4c] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#00418d]"
+                  >
+                    Get Started
+                  </Link>
+                </div>
+              )}
+              <div className="relative mx-auto h-[310px] w-full max-w-2xl md:h-[430px]">
                 <Image
-                  src="/images/homepage/home_globe.gif"
-                  alt="SkillKwiz assessment platform"
-                  width={600}
-                  height={400}
-                  className="w-full max-w-md h-auto"
+                  src={slide.image}
+                  alt={slide.alt}
+                  fill
+                  priority={index === 0}
+                  sizes="(max-width: 768px) 100vw, 60vw"
+                  className="object-contain"
                 />
               </div>
             </div>
-          </div>
-        </section>
+          </article>
+        ))}
 
-        {/* Call Center Image - Overlapping the video from top and bottom */}
-        <div
-          ref={callCenterRef}
-          className="absolute w-full h-[60vh]"
-          style={{
-            top: "50vh",
-            zIndex: 2,
-          }}
-        >
-          <Image
-            src="/images/homepage/call-center.png"
-            alt="Call center agents with headsets"
-            width={1920}
-            height={980}
-            className="w-[100vw] h-auto object-cover"
-          />
+        <div className="absolute bottom-5 left-1/2 z-20 flex -translate-x-1/2 items-center gap-4">
+          <button
+            type="button"
+            onClick={showPreviousSlide}
+            aria-label="Show previous slide"
+            className="rounded-full bg-white p-2 text-[#00418d] shadow transition-colors hover:bg-[#e8f1fb] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#00418d]"
+          >
+            <ChevronLeft aria-hidden="true" className="h-5 w-5" />
+          </button>
+          <div className="flex items-center gap-2" aria-label="Choose a slide">
+            {slides.map((slide, index) => (
+              <button
+                key={slide.title}
+                type="button"
+                onClick={() => setActiveSlide(index)}
+                aria-label={`Show slide ${index + 1}: ${slide.title}`}
+                aria-current={index === activeSlide ? "true" : undefined}
+                className={`h-2.5 rounded-full transition-all ${
+                  index === activeSlide
+                    ? "w-7 bg-[#00418d]"
+                    : "w-2.5 bg-[#9cb6d3] hover:bg-[#557ca8]"
+                }`}
+              />
+            ))}
+          </div>
+          <button
+            type="button"
+            onClick={showNextSlide}
+            aria-label="Show next slide"
+            className="rounded-full bg-white p-2 text-[#00418d] shadow transition-colors hover:bg-[#e8f1fb] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#00418d]"
+          >
+            <ChevronRight aria-hidden="true" className="h-5 w-5" />
+          </button>
         </div>
+      </section>
 
-        {/* SkillKwiz Tag - Positioned below the call center image */}
-        <div className="relative mt-[65vh]" style={{ zIndex: 3 }}>
-          <div className="bg-[#f6c648] text-[#00418d] py-4 px-6 inline-block transform skew-x-12 -ml-4">
-            <div className="transform -skew-x-12">
-              <h2 className="text-xl font-bold">
-                SkillKwiz – Verified Skills, Simplified Hiring
-              </h2>
-            </div>
-          </div>
-
-          {/* Letter Carousel - Added right after the SkillKwiz tag */}
-          <div className="mt-8 mb-12">
-            <LetterCarousel />
-          </div>
-        </div>
-      </div>
-
-      {/* Rest of the content */}
-      <div className="bg-white relative" style={{ zIndex: 3 }}>
+      <div className="relative bg-white">
         <AuthenticateSkillsSection />
         <WhyChooseSection />
         <TestimonialsSection />
