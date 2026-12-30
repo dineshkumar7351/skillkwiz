@@ -53,7 +53,7 @@ export default function BlogPage() {
               {blogPosts.map((post, index) => (
                 <div
                   key={index}
-                  className="flex flex-col group cursor-pointer"
+                  className="flex flex-col group"
                   onMouseEnter={() => setHoveredIndex(index)}
                   onMouseLeave={() => setHoveredIndex(null)}
                 >
@@ -67,9 +67,13 @@ export default function BlogPage() {
                     />
                   </div>
                   <h3 className="text-lg font-bold mb-1">{post.title}</h3>
-                  <p className="text-sm text-[#00418d] font-medium">
+                  <a
+                    href="/downloads/sample-blog-article.txt"
+                    download="skillkwiz-sample-article.txt"
+                    className="text-sm font-medium text-[#00418d] hover:underline"
+                  >
                     {post.subtitle}
-                  </p>
+                  </a>
                 </div>
               ))}
             </div>

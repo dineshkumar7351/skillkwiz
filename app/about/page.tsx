@@ -116,18 +116,18 @@ export default function AboutPage() {
       </section>
 
       {/* About Section */}
-      <section className="w-full bg-white py-12">
+      <section className="w-full bg-white py-8">
         <div className="max-w-7xl mx-auto px-6">
-          <div className="flex flex-col md:flex-row gap-8 items-center">
+          <div className="flex flex-col items-start gap-4 md:flex-row md:gap-6">
             <div className="w-full md:w-1/2">
-              <h2 className="text-3xl md:text-4xl font-bold text-[#00418d] mb-6">
+              <h2 className="text-3xl md:text-4xl font-bold text-[#00418d] mb-4">
                 Who We Are ?
               </h2>
-              <p className="text-[#272727] mb-6">
+              <p className="text-[#272727] mb-4">
                 We are your partner in skill assessment. Our expertise lies in
                 assessing skill levels in people and quantifying them...
               </p>
-              <p className="text-sm text-[#272727] mb-4">
+              <p className="text-sm text-[#272727] mb-3">
                 "SkillKwiz has a single purpose and that is to create
                 stakeholder value..."
               </p>
@@ -137,27 +137,27 @@ export default function AboutPage() {
               </p>
             </div>
 
-            <div className="w-full md:w-1/2 flex justify-center gap-4">
+            <div className="flex w-full items-start justify-center gap-2 md:w-1/2">
               <Image
                 src="/images/aboutpage/about_who_we_are-0.png"
                 alt="Team collaboration"
-                height={200}
-                width={100}
-                className="rounded-lg w-auto h-auto animate-float-delay-2"
+                height={463}
+                width={171}
+                className="h-[220px] w-auto rounded-lg object-cover sm:h-[260px] motion-safe:animate-float-delay-2"
               />
               <Image
                 src="/images/aboutpage/about_who_we_are-1.png"
                 alt="Team collaboration"
-                height={200}
-                width={100}
-                className="rounded-lg w-auto h-auto animate-float-delay-1"
+                height={527}
+                width={179}
+                className="h-[220px] w-auto rounded-lg object-cover sm:h-[260px] motion-safe:animate-float-delay-1"
               />
               <Image
                 src="/images/aboutpage/about_who_we_are-2.png"
                 alt="Team collaboration"
-                height={200}
-                width={100}
-                className="rounded-lg w-auto h-auto animate-float-delay-2"
+                height={469}
+                width={179}
+                className="h-[220px] w-auto rounded-lg object-cover sm:h-[260px] motion-safe:animate-float-delay-2"
               />
             </div>
           </div>

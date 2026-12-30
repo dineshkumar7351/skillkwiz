@@ -1,0 +1,10 @@
+SkillKwiz Candidate Assessment Report (Sample)
+
+This is a dummy report for testing the View Report download link.
+
+Candidate: Sample Candidate
+Skills: C#, Java, SQL
+Percentile Score: 85
+Location: Bangalore
+
+This sample file is not an official assessment report.

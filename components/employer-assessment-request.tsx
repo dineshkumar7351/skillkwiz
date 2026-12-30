@@ -1,13 +1,22 @@
 "use client";
 
 import { useState } from "react";
-import { Upload } from "lucide-react";
+import { CheckCircle2, Upload } from "lucide-react";
+import {
+  Dialog,
+  DialogContent,
+  DialogDescription,
+  DialogFooter,
+  DialogHeader,
+  DialogTitle,
+} from "@/components/ui/dialog";
 
 export default function EmployerAssessmentRequest() {
   const [selectedSkills, setSelectedSkills] = useState<string[]>([
     "C++",
     "Python",
   ]);
+  const [isThankYouOpen, setIsThankYouOpen] = useState(false);
 
   const toggleSkill = (skill: string) => {
     if (selectedSkills.includes(skill)) {
@@ -290,7 +299,43 @@ export default function EmployerAssessmentRequest() {
             skill assessment of specified job candidate.
           </p>
         </div>
+
+        <div className="flex justify-center pt-2">
+          <button
+            type="button"
+            onClick={() => setIsThankYouOpen(true)}
+            className="rounded-md bg-gradient-to-r from-[#4ECDC4] to-[#2d8a84] px-10 py-3 font-medium text-white hover:opacity-90"
+          >
+            Submit Request
+          </button>
+        </div>
       </div>
+
+      <Dialog open={isThankYouOpen} onOpenChange={setIsThankYouOpen}>
+        <DialogContent className="bg-white text-gray-900 sm:max-w-md">
+          <DialogHeader className="items-center text-center sm:text-center">
+            <div className="mb-2 flex h-16 w-16 items-center justify-center rounded-full bg-green-100">
+              <CheckCircle2 className="h-10 w-10 text-green-600" />
+            </div>
+            <DialogTitle className="text-2xl text-[#00418d]">
+              Thank you!
+            </DialogTitle>
+            <DialogDescription>
+              Your assessment request has been submitted. We’ll be in touch
+              soon.
+            </DialogDescription>
+          </DialogHeader>
+          <DialogFooter className="sm:justify-center">
+            <button
+              type="button"
+              onClick={() => setIsThankYouOpen(false)}
+              className="rounded-md bg-[#00418d] px-8 py-2 font-medium text-white hover:bg-[#042578]"
+            >
+              Close
+            </button>
+          </DialogFooter>
+        </DialogContent>
+      </Dialog>
     </div>
   );
 }
