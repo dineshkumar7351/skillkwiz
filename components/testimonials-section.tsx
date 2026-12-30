@@ -164,11 +164,11 @@ export default function TestimonialsSection() {
               <div
                 key={testimonial.id}
                 className={`
-                  bg-[#00418d] rounded-lg text-white transition-all duration-500 flex flex-col justify-start
+                  bg-[#00418d] rounded-lg text-white transition-all duration-500 flex-col justify-start
                   ${
                     index === 1
-                      ? "w-full md:w-[50%] h-[350px] p-6 z-20 shadow-lg"
-                      : "w-0 md:w-[25%] h-[250px] p-3 opacity-70 z-10 shadow-md"
+                      ? "flex w-full md:w-[50%] h-[350px] p-6 z-20 shadow-lg"
+                      : "hidden md:flex md:w-[25%] h-[250px] p-4 opacity-75 z-10 shadow-md"
                   }
                 `}
               >

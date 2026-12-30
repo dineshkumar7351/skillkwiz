@@ -25,25 +25,17 @@ export default function SiteHeader() {
       >
         <Link
           href="/"
-          className="flex shrink-0 items-center gap-2"
+          className="flex shrink-0 items-center"
           aria-label="SkillKwiz home"
         >
           <Image
-            src="/images/logo.png"
-            alt=""
-            width={48}
-            height={48}
-            className="h-11 w-11 object-contain"
+            src="/images/logo.svg"
+            alt="SkillKwiz - How much do you know?"
+            width={459}
+            height={125}
+            className="h-11 w-auto sm:h-12"
             priority
           />
-          <span className="flex flex-col leading-tight">
-            <span className="text-lg font-bold text-[#00418d] sm:text-xl">
-              SkillKwiz
-            </span>
-            <span className="text-[10px] text-slate-600 sm:text-xs">
-              How much do you know?
-            </span>
-          </span>
         </Link>
 
         <div className="hidden items-center gap-2 md:flex">
